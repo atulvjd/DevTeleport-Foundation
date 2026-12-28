@@ -9,3 +9,14 @@ F03 needs a transferable artifact. A hosted service would require account and st
 
 ## D03 — Start the demo with a full snapshot
 F06 saves repeated data but introduces a base dependency. A full snapshot makes the first restore independently reproducible. Add incremental measurements after the full round trip passes N01.
+
+## Review register
+Atul Sahu is the project owner for review. These entries document the design as observed on 2026-12-28. They do not imply personal approval of the proposed demo.
+
+| ID | Status | Evidence and reason to reopen |
+|---|---|---|
+| D01 | Existing implementation | Mixed Git state test passed. Reopen if a required repository layout fails the comparison |
+| D02 | Existing implementation | Wrong-password test passed. Reopen if account-based recovery becomes mandatory |
+| D03 | Proposed | See the [weighted comparison](TECH_STACK.md). Reopen after measuring repeated transfer size and base availability |
+
+If a choice changes, retain the original entry and add a dated replacement with its owner and superseded ID.

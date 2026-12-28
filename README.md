@@ -16,3 +16,14 @@ Use a disposable standalone Git repository. Stage one line, save a second edit a
 - [Progress and evidence](docs/PROGRESS.md)
 
 This Step 21 repository documents the existing v0.2.6 project. Application code lives separately in devteleport. Run git log -1 --oneline and git ls-tree -r --name-only HEAD here to inspect the ten-file submission.
+
+## Review the submission
+The first coursework commit is `4eb56bd`. To verify the current revision in the local coursework repository, run the commands below. Expect ten Markdown paths and no pending changes. The companion ZIP contains the documents only.
+
+```sh
+git log -1 --oneline
+git ls-tree -r --name-only HEAD
+git status --short
+```
+
+For an oral review, use F02 as the example. A staged change and a later edit can coexist in one file. The working file preserves the later edit while the Git index preserves what was staged. Compare both after restore. If the destination already contains work, choose a fresh path and retry.

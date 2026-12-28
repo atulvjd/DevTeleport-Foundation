@@ -27,3 +27,18 @@ These identifiers describe relationships for the assignment. They are independen
 | Restore attempt | Operation identity | Many attempts per snapshot, each with its own target and outcome |
 
 Concurrent edits during capture risk an inconsistent handoff. Save and pause edits for the demo. Use a fresh target per attempt. A late progress event must never change a completed operation back to running.
+
+## Worked example and recovery
+Fictional demonstration record, independent of the on-disk schema. At 10:00 UTC on 28 December, sender A captures full snapshot S1 with no base. Entry (S1, src/main.ts) points to the saved file. Its staged revision belongs to the Git index. At 10:05 receiver B tries restore R1 into an occupied folder. At 10:07 B retries as R2 in a fresh folder and verifies the staged diff. Both attempts reference S1. The destination and outcome belong to each attempt.
+
+Keep these timestamps, operator aliases and outcomes in the demo notes. They illustrate the evidence to collect. The snapshot alone does not establish who performed a restore. A missing base is valid for a full snapshot only. A failed attempt has no successful verification time.
+
+| Private local view | While waiting | Guard and safe next action |
+|---|---|---|
+| Capture review | Show inspection progress | If the root is missing, select an existing project. For an unsupported worktree, use a standalone fixture. Review exclusions before writing |
+| Export | Show capture progress | If cancelled or out of space, retain the source, choose adequate storage and restart. Transfer only a completed file |
+| Restore preview | Show snapshot inspection | If authentication fails, check the passphrase or obtain a fresh copy. If a base is missing, obtain it or request a full snapshot |
+| Destination | Show the selected target | If occupied, preserve its contents and select a new path. After interruption, inspect remaining files before retrying elsewhere |
+| Verify and setup | Show comparison in progress | On mismatch, keep both copies and inspect the differing paths. If setup is declined, leave it pending and review commands later |
+
+The interface collects choices. The shared engine enforces path and snapshot checks even if the interface is bypassed. These are acceptance expectations. See [progress](PROGRESS.md) for the subset tested.

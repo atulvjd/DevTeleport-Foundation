@@ -24,3 +24,10 @@ The product capabilities below come from the existing project. Priorities and me
 Assume saved files, sufficient disk space and a standalone Git repository. The demo uses file transfer and local storage with no paid service. Won't include live memory, unsaved buffers or debugger continuation. Database dumps, Docker volumes and pairing are existing options outside this demo.
 
 Which fixture sizes represent student projects? Can a second physical Mac be reserved? Confirm with the project owner before measuring N03.
+
+## How to judge the pilot
+N01 protects the distinction between staged work and later edits. N02 checks for accidental disclosure and loss of existing work. N03 tests whether a handoff can fit into a short lab break. The 60-second budget is provisional until students report their actual setup times.
+
+**Proposed N04** — Disconnect the network for one local capture and restore using a prepared fixture. Require successful verification without an account or network request to a hosted service. This checks whether a student can work offline. Exclude dependency downloads and device pairing from this check.
+
+Consider live session migration only if interviews show that saved state routinely fails to meet the need. It would require preserving process and external connection state beyond the snapshot model.
